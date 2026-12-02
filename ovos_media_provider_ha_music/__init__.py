@@ -42,6 +42,7 @@ from ovos_plugin_manager.templates.ocp import OCPStreamExtractor
 from ovos_utils import classproperty
 from ovos_utils.log import LOG
 
+from .compat import providers_are_media_skills
 from .common import NAME, SEI, ask, played_uri, read_uri, settings
 from .results import media_types_for, to_releases
 from .rooms import split_room
@@ -57,6 +58,7 @@ class HAMusicProvider(MediaProvider):
 
     def __init__(self, config: Optional[dict] = None):
         super().__init__(config)
+        providers_are_media_skills()     # until OCP has its fix (compat.py)
         self.limit = int(self.config.get("max_results", 5))
         self._players: Optional[dict] = None
         self._players_at = 0.0

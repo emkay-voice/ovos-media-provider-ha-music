@@ -35,3 +35,15 @@ def test_ovos_audio_picks_this_backend(monkeypatch):
     uri = common.make_uri("library://artist/7", None, "artist")
     service.play([uri], None)
     assert len(played) == 1 and common.read_uri(played[0]) == common.read_uri(uri)
+
+
+def test_play_reaches_providers_without_ocp_skills():
+    pytest.importorskip("ocp_pipeline")
+    from ocp_pipeline.opm import OCPPipelineMatcher
+    from ovos_media_provider_ha_music.compat import providers_are_media_skills
+    providers_are_media_skills()
+    matcher = OCPPipelineMatcher(bus=FakeBus(), config={"legacy": True})
+    matcher.skill_aliases.clear()
+    matcher.media_providers = {"ha-music": object()}
+    assert matcher.match_high(["play some jazz"], "en-US", Message("x")) is not None
+    assert matcher.skill_aliases == {}

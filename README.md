@@ -85,6 +85,12 @@ The provider and the player talk to the link with `ovos.ha.music.*` bus
 messages (see ovos-phal-plugin-ha-link's README). They only reach Music
 Assistant's speakers: they are not a way to call any action in Home Assistant.
 
+Until OCP has
+[OpenVoiceOS/ovos-ocp-pipeline-plugin#193](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/193),
+OCP does not match "play ..." at all when only MediaProviders are installed
+and no old OCP search skill. `compat.py` lets the providers count, for as long
+as OCP needs it.
+
 Where no ovos-audio runs (Emkay Home: the OVOS in the house plays nothing
 itself), `HAMusicPlayer.listen_audio_service()` takes OCP's
 `mycroft.audio.service.*` messages for these uris instead.
