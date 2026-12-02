@@ -161,17 +161,22 @@ class HAMusicPlayer:
     # --- without ovos-audio (Emkay Home) -----------------------------------------
 
     def listen_audio_service(self) -> None:
-        """Take OCP's legacy audio messages for these uris (no ovos-audio here)."""
+        """Take OCP's audio messages for these uris (no ovos-audio here): the
+        classic ones OCP sends when no player answers it (mycroft.audio.service.*),
+        and ovos-media's (ovos.common_play.*), should OCP send those."""
         if self._listening:
             return
         self._listening = True
         on = self.bus.on
         on("mycroft.audio.service.play", self._on_play)
-        on("mycroft.audio.service.pause", lambda m: self.current and self.control("pause"))
-        on("mycroft.audio.service.resume", lambda m: self.current and self.control("resume"))
-        on("mycroft.audio.service.next", lambda m: self.current and self.control("next"))
+        on("ovos.common_play.play", self._on_play)
+        for prefix in ("mycroft.audio.service.", "ovos.common_play."):
+            on(prefix + "pause", lambda m: self.current and self.control("pause"))
+            on(prefix + "resume", lambda m: self.current and self.control("resume"))
+            on(prefix + "next", lambda m: self.current and self.control("next"))
+            on(prefix + "stop", self._on_stop)
         on("mycroft.audio.service.prev", lambda m: self.current and self.control("previous"))
-        on("mycroft.audio.service.stop", self._on_stop)
+        on("ovos.common_play.previous", lambda m: self.current and self.control("previous"))
         on("mycroft.stop", self._on_stop)
         on("mycroft.audio.service.track_info", self._on_track_info)
         on("recognizer_loop:record_begin", lambda m: self.current and self.duck(m.context.get("source")))
@@ -179,7 +184,8 @@ class HAMusicPlayer:
         on("recognizer_loop:audio_output_end", lambda m: self.unduck())
 
     def _on_play(self, message: Message) -> None:
-        tracks = message.data.get("tracks") or []
+        tracks = message.data.get("tracks") or \
+            [(message.data.get("media") or {}).get("uri")]
         if not tracks or read_uri(tracks[0]) is None:
             return                 # not ours
         uri = tracks[0]

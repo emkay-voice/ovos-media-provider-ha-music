@@ -220,3 +220,14 @@ def test_no_home_assistant_in_emkay_home(bus):
     HAMusicPlayer(bus, link_running=lambda: False)
     got = HAMusicProvider().players()
     assert got["error"] == "no_home_assistant"
+
+
+def test_ovos_media_messages_too(bus):
+    link = PretendLink(bus, here="stue")
+    player = HAMusicPlayer(bus)
+    player.listen_audio_service()
+    uri = common.make_uri("library://artist/7", "media_player.kokken", "artist")
+    bus.emit(Message("ovos.common_play.play", {"media": {"uri": uri}, "playlist": []}))
+    assert [d for k, d in link.calls if k == "play"][-1]["entity_id"] == "media_player.kokken"
+    bus.emit(Message("ovos.common_play.pause"))
+    assert [d["action"] for k, d in link.calls if k == "control"] == ["pause"]
