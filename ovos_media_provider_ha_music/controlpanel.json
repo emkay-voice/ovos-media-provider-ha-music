@@ -1,0 +1,63 @@
+{
+ "controlpanel": 1,
+ "id": "ha-music",
+ "title": "ham.title",
+ "heading": "ham.heading",
+ "group": "music",
+ "order": 20,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.ha_music.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "ham.intro"
+  },
+  {
+   "type": "status",
+   "query": "ovos.ha_music.status",
+   "refresh": 15,
+   "rows": [
+    {"label": "ham.ha", "text": "ham.yes", "when": "ha"},
+    {"label": "ham.ha", "text": "ham.ha.no", "when": "!ha"},
+    {"label": "ham.ma", "text": "ham.ma.found", "when": "ma"},
+    {"label": "ham.ma", "text": "ham.ma.no", "when": "!ma"},
+    {"label": "ham.speakers", "value": "{speakers}", "when": "ma"},
+    {"label": "ham.here", "value": "{here}", "empty": "ham.here.none", "when": "ma"},
+    {"label": "ham.playing", "value": "{playing_on}", "when": "playing"}
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "ham.list",
+   "query": "ovos.ha_music.players",
+   "items": "players",
+   "key": "entity_id",
+   "title": "{name}",
+   "text": "{area}",
+   "empty": "ham.list.empty"
+  },
+  {
+   "type": "form",
+   "heading": "ham.settings",
+   "save": {"config": "media_providers.ha-music", "reload": "ovos.ha_music.reload"},
+   "fields": [
+    {"name": "speaker", "label": "ham.speaker", "type": "select", "hint": "ham.speaker.hint",
+     "options_from": {"query": "ovos.ha_music.players", "items": "players",
+                      "value": "entity_id", "label": "label"}},
+    {"name": "follow_room", "label": "ham.follow_room", "type": "checkbox", "default": true,
+     "hint": "ham.follow_room.hint"},
+    {"name": "duck", "label": "ham.duck", "type": "checkbox", "default": true,
+     "hint": "ham.duck.hint"},
+    {"name": "radio_mode", "label": "ham.radio_mode", "type": "checkbox", "default": false,
+     "hint": "ham.radio_mode.hint"}
+   ]
+  },
+  {
+   "type": "provider"
+  },
+  {
+   "type": "text",
+   "text": "ham.how"
+  }
+ ]
+}

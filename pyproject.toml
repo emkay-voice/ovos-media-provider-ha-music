@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-media-provider-ha-music"
+version = "0.1.0a1"
+description = "Music Assistant through Home Assistant for OpenVoiceOS: \"play Kim Larsen in the living room\" searches Music Assistant and plays on its speakers, through the link to Home Assistant the device already has"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "media-provider", "ocp", "music-assistant", "home-assistant", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Players",
+]
+dependencies = [
+    "ovos-plugin-manager>=2.8.0a1",
+    "ovos-bus-client>=0.0.8",
+    "ovos-utils>=0.0.38",
+    "mediavocab>=1.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-media-provider-ha-music"
+Issues = "https://github.com/emkay-voice/ovos-media-provider-ha-music/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+"The link to Home Assistant" = "https://github.com/emkay-voice/ovos-phal-plugin-ha-link"
+
+[project.entry-points."opm.media.provider"]
+ha-music = "ovos_media_provider_ha_music:HAMusicProvider"
+
+[project.entry-points."opm.ocp.extractor"]
+ovos-ocp-ha-music-plugin = "ovos_media_provider_ha_music:HAMusicExtractor"
+
+[project.entry-points."mycroft.plugin.audioservice"]
+ovos_audio_ha_music = "ovos_media_provider_ha_music.backend"
+
+[tool.setuptools]
+packages = ["ovos_media_provider_ha_music"]
+
+[tool.setuptools.package-data]
+ovos_media_provider_ha_music = ["locale/**/*", "*.json", "*.svg"]
