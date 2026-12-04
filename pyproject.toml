@@ -33,6 +33,7 @@ Homepage = "https://github.com/emkay-voice/ovos-media-provider-ha-music"
 Issues = "https://github.com/emkay-voice/ovos-media-provider-ha-music/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
 "The link to Home Assistant" = "https://github.com/emkay-voice/ovos-phal-plugin-ha-link"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-media-provider-ha-music/main/icon.png"
 
 [project.entry-points."opm.media.provider"]
 ha-music = "ovos_media_provider_ha_music:HAMusicProvider"

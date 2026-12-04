@@ -1,4 +1,4 @@
-# ovos-media-provider-ha-music
+# <img src='icon.png' card_color='#18BCF2' width='50' height='50' style='vertical-align:bottom'/> ovos-media-provider-ha-music
 
 **Music Assistant through Home Assistant, for [OpenVoiceOS](https://openvoiceos.org).**
 Say *"play Kim Larsen in the living room"*, and
@@ -98,3 +98,5 @@ itself), `HAMusicPlayer.listen_audio_service()` takes OCP's
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The Music Assistant logo belongs to the Music Assistant project. It is shown only to say what this plugin works with, taken from [Home Assistant's brands](https://github.com/home-assistant/brands); this plugin is not made or endorsed by them.
