@@ -39,7 +39,7 @@ Galician and Basque.
 - Home Assistant with the
   [Music Assistant integration](https://www.home-assistant.io/integrations/music_assistant/).
 - The device linked to Home Assistant:
-  - an OVOS device, or Emkay Home: [ovos-phal-plugin-ha-link](https://github.com/emkay-voice/ovos-phal-plugin-ha-link) 0.1.0a8 or newer;
+  - an OVOS device, or Emkay Home: [ovos-phal-plugin-ha-link](https://github.com/emkay-voice/ovos-phal-plugin-ha-link) 0.1.0 or newer;
   - Emkay: "Connect to my Home Assistant" (it comes with Emkay).
 
 Until both are there, the provider finds nothing and stays out of the way.
