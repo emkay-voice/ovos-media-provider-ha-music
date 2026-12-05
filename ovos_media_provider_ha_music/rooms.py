@@ -41,6 +41,8 @@ PREPOSITIONS = {
     "ca": ["a la", "al", "a l'", "a", "en"],
     "gl": ["na", "no", "nas", "nos", "en"],
     "eu": [],
+    "sv": ["inne i", "ute i", "uppe i", "nere i", "i", "på"],
+    "nb": ["inne i", "ute i", "oppe i", "nede i", "i", "på"],
 }
 #: an ending a spoken room may have that its name in HA has not
 MAX_ENDING = 4

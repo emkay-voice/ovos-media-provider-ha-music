@@ -76,6 +76,8 @@ def bus(monkeypatch):
     ("da-DK", "stuen", "stuen", None),                      # only a room: nothing left
     ("da-DK", "Natten i Stueetagen", "Natten i Stueetagen", None),   # not an ending
     ("en-US", "Living in the Stue", "living", "media_player.stue"),
+    ("sv-SE", "lite jazz i stuen", "lite jazz", "media_player.stue"),
+    ("nb-NO", "noe jazz på sonos", "noe jazz", "media_player.sonos"),
 ])
 def test_split_room(lang, phrase, query, speaker):
     assert split_room(phrase, lang, PLAYERS, AREAS) == (query, speaker)
