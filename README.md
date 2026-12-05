@@ -30,9 +30,9 @@ which an `https://` page may not call).
 - **Turns the speaker down** while the device listens or speaks, when the
   speaker is in the same room.
 
-It understands the rooms in Emkay's twelve languages: English, Danish, German,
+It understands the rooms in Emkay's fourteen languages: English, Danish, German,
 Spanish, French, Italian, Dutch, Portuguese (Brazil and Portugal), Catalan,
-Galician and Basque.
+Galician, Basque, Swedish and Norwegian Bokmål.
 
 ## What it needs
 

@@ -1,5 +1,6 @@
 """Writes the control panel page's strings, locale/<lang>/controlpanel.json,
-for Emkay's twelve languages.
+for twelve of Emkay's languages. Swedish and Norwegian Bokmål are kept in
+locale/ by hand (machine translated, emkay-voice/design#3).
 
     python tools/translations.py
 """
