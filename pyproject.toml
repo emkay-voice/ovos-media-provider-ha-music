@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-media-provider-ha-music"
-version = "0.1.0"
+version = "0.1.1"
 description = "Music Assistant through Home Assistant for OpenVoiceOS: \"play Kim Larsen in the living room\" searches Music Assistant and plays on its speakers, through the link to Home Assistant the device already has"
 readme = "README.md"
 license = {text = "Apache-2.0"}
