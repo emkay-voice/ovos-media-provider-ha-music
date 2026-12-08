@@ -68,13 +68,21 @@ room of the device itself. Its settings, in `media_providers.ha-music`:
 
 ## How it works
 
-Three entry points in one package:
+Four entry points in one package:
 
 | Entry point | What it is |
 |---|---|
 | `opm.media.provider` `ha-music` | the search: OCP's pipeline asks it in-process |
 | `opm.ocp.extractor` | tells OCP that a result's uri can be played here |
 | `mycroft.plugin.audioservice` | the player, for ovos-audio: a remote backend, nothing plays on the device |
+| `opm.media.audio` `ovos-media-audio-plugin-ha-music` | the same player for ovos-media (ovos-plugin-manager 3) |
+
+ovos-media does not load a remote player by itself, so it needs an entry in
+`media`:
+
+```json
+"audio_players": {"ha-music": {"module": "ovos-media-audio-plugin-ha-music"}}
+```
 
 A result's uri is `ha-music////:<Music Assistant's uri>/<speaker or auto>/<kind>`.
 The four slashes get it through OCP's result filter in
