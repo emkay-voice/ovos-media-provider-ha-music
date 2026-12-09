@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#18BCF2' width='50' height='50' style='vertical-align:bottom'/> ovos-media-provider-ha-music
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-media-provider-ha-music/main/icon.png' card_color='#18BCF2' width='50' height='50' style='vertical-align:bottom'/> ovos-media-provider-ha-music
 
 **Music Assistant through Home Assistant, for [OpenVoiceOS](https://openvoiceos.org).**
 Say *"play Kim Larsen in the living room"*, and
