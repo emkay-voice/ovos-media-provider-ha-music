@@ -103,6 +103,10 @@ Where no ovos-audio runs (Emkay Home: the OVOS in the house plays nothing
 itself), `HAMusicPlayer.listen_audio_service()` takes OCP's
 `mycroft.audio.service.*` messages for these uris instead.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Emkay's discussions](https://github.com/orgs/emkay-voice/discussions) – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-media-provider-ha-music/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
