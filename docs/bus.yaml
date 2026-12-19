@@ -1,0 +1,70 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  mycroft.audio.playing_track:
+    when: Music Assistant started playing a track (as an audio service says it)
+    data: '{track}'
+  mycroft.audio.queue_end:
+    when: the music played through Home Assistant stopped
+  mycroft.audio.service.track_info_reply:
+    when: answers with the title, artist, album and picture of what Music Assistant plays
+    data: '{album, artist, image, name, title}'
+  mycroft.stop.handled:
+    when: tells OVOS the music was stopped (by ha-music)
+    data: '{by}'
+  ovos.ha.music.{kind}:
+    when: 'ask the link: ovos.ha.music.<kind>'
+listens:
+  mycroft.audio.service.next:
+    does: the next track
+  mycroft.audio.service.pause:
+    does: pauses the music played through Home Assistant
+  mycroft.audio.service.play:
+    does: who asked (a HiveMind satellite's peer), for "the speaker in my room"
+  mycroft.audio.service.prev:
+    does: the previous track
+  mycroft.audio.service.resume:
+    does: resumes it
+  mycroft.audio.service.stop:
+    does: stops it
+  mycroft.audio.service.track_info:
+    does: answers what Music Assistant plays
+  mycroft.stop:
+    does: stops the music played through Home Assistant
+  ovos.common_play.next:
+    does: the next track
+  ovos.common_play.pause:
+    does: pauses the music played through Home Assistant
+  ovos.common_play.play:
+    does: plays a Music Assistant result on a player in Home Assistant
+  ovos.common_play.previous:
+    does: the previous track
+  ovos.common_play.resume:
+    does: resumes it
+  ovos.common_play.stop:
+    does: stops it
+  ovos.ha.music.control:
+    does: 'when the HA link isn''t running: answers at once that there is no Home Assistant'
+  ovos.ha.music.play:
+    does: 'when the HA link isn''t running: answers at once that there is no Home Assistant'
+  ovos.ha.music.players:
+    does: 'when the HA link isn''t running: answers at once that there is no Home Assistant'
+  ovos.ha.music.search:
+    does: 'when the HA link isn''t running: answers at once that there is no Home Assistant'
+  ovos.ha.music.state:
+    does: 'when the HA link isn''t running: answers at once that there is no Home Assistant'
+  ovos.ha.music.{kind}.response:
+    does: the answer to ovos.ha.music.{kind}, which it asked
+  ovos.ha_music.players:
+    does: 'control panel: the Music Assistant players, by area'
+  ovos.ha_music.reload:
+    does: 'control panel: reads the players again'
+  ovos.ha_music.status:
+    does: 'control panel: whether Home Assistant and Music Assistant are there'
+  recognizer_loop:audio_output_end:
+    does: knows Emkay finished speaking
+  recognizer_loop:record_begin:
+    does: knows Emkay started listening to a question
+  recognizer_loop:record_end:
+    does: knows Emkay stopped listening to a question
