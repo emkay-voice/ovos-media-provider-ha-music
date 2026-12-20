@@ -31,6 +31,7 @@ import time
 from typing import Any, Callable, Optional
 
 from ovos_bus_client.message import Message
+from ovos_bus_names import is_name, on_both
 from ovos_utils.log import LOG
 
 from .common import AUTO, LINK, PANEL, ask, attach, read_uri, settings
@@ -177,11 +178,12 @@ class HAMusicPlayer:
             on(prefix + "stop", self._on_stop)
         on("mycroft.audio.service.prev", lambda m: self.current and self.control("previous"))
         on("ovos.common_play.previous", lambda m: self.current and self.control("previous"))
-        on("mycroft.stop", self._on_stop)
         on("mycroft.audio.service.track_info", self._on_track_info)
-        on("recognizer_loop:record_begin", lambda m: self.current and self.duck(m.context.get("source")))
-        on("recognizer_loop:record_end", lambda m: self.unduck())
-        on("recognizer_loop:audio_output_end", lambda m: self.unduck())
+        # the old names and the ovos.* ones (ovos-bus-names), once
+        on_both(self.bus, "mycroft.stop", self._on_stop)
+        on_both(self.bus, "recognizer_loop:record_begin", lambda m: self.current and self.duck(m.context.get("source")))
+        on_both(self.bus, "recognizer_loop:record_end", lambda m: self.unduck())
+        on_both(self.bus, "recognizer_loop:audio_output_end", lambda m: self.unduck())
 
     def _on_play(self, message: Message) -> None:
         tracks = message.data.get("tracks") or \
@@ -198,7 +200,7 @@ class HAMusicPlayer:
     def _on_stop(self, message: Message) -> None:
         if self.stop():
             self.bus.emit(message.forward("mycroft.audio.queue_end"))
-            if message.msg_type == "mycroft.stop":
+            if is_name(message.msg_type, "mycroft.stop"):
                 self.bus.emit(message.forward("mycroft.stop.handled", {"by": "ha-music"}))
 
     def _on_track_info(self, message: Message) -> None:
