@@ -21,6 +21,7 @@ classifiers = [
 dependencies = [
     "ovos-plugin-manager>=2.8.0a1",
     "ovos-bus-client>=0.0.8",
+    "ovos-bus-names>=0.1.0a1",
     "ovos-utils>=0.0.38",
     "mediavocab>=1.0.0",
 ]

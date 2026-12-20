@@ -233,3 +233,16 @@ def test_ovos_media_messages_too(bus):
     assert [d for k, d in link.calls if k == "play"][-1]["entity_id"] == "media_player.kokken"
     bus.emit(Message("ovos.common_play.pause"))
     assert [d["action"] for k, d in link.calls if k == "control"] == ["pause"]
+
+
+@pytest.mark.parametrize("stop", ["mycroft.stop", "ovos.stop"])
+def test_a_stop_under_either_name(bus, stop):
+    link = PretendLink(bus, here="stue")
+    player = HAMusicPlayer(bus)
+    player.listen_audio_service()
+    handled = []
+    bus.on("mycroft.stop.handled", lambda m: handled.append(m.data))
+    bus.emit(Message("mycroft.audio.service.play", {"tracks": [common.make_uri("library://artist/7", None, "artist")]}))
+    bus.emit(Message(stop))
+    assert [d["action"] for k, d in link.calls if k == "control"] == ["stop"]
+    assert handled == [{"by": "ha-music"}]
